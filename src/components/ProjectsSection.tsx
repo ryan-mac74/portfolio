@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import GlowCard from './GlowCard';
 import { ArrowRight } from 'lucide-react';
+import { useResolvedUrl } from '@/hooks/useResolvedUrl';
 
 interface Project {
   id: number;
@@ -11,7 +12,32 @@ interface Project {
   description: React.ReactNode;
   techStack: string[];
   url: string;
+  fallbackUrl?: string;
 }
+
+export type ProjectLinkProps = {
+  url: string;
+  fallbackUrl?: string;
+};
+
+const ProjectLink: React.FC<ProjectLinkProps> = ({
+  url, fallbackUrl
+}) => {
+  const href = useResolvedUrl({ url, fallbackUrl });
+
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="inline-flex items-center gap-1 text-sm text-white/70 hover:text-white group-hover:text-white/90 transition-colors relative mt-auto"
+    >
+      <span>{href}</span>
+      <ArrowRight className="w-3 h-3 group-hover:translate-x-1 transition-transform" />
+      <span className="absolute bottom-0 left-0 w-0 h-[1px] bg-white/30 group-hover:w-full transition-all duration-300"></span>
+    </a>
+  );
+};
 
 const ProjectsSection: React.FC = () => {
   const projects: Project[] = [
@@ -35,7 +61,8 @@ const ProjectsSection: React.FC = () => {
         "It's mainly built to connect users in shared virtual rooms with live activity (click, cursor, hover, page, scroll) tracking, " +
         "with an integrated chat system out of the box.",
       techStack: ["Docker", "FastAPI", "Redis", "Alembic", "SQLModel", "PostgreSQL", "Next.js", "Tailwind CSS"],
-      url: "https://nowsspace-ui.onrender.com",
+      url: "https://nowsspace.com",
+      fallbackUrl: "https://nowsspace-ui.onrender.com",
     },
     {
       id: 2,
@@ -51,7 +78,8 @@ const ProjectsSection: React.FC = () => {
         "make new connection through unique features and a modern UI.\n" +
         "The goal is to make something different from existing platforms.",
       techStack: ["React", "Vite", "TypeScript", "Tailwind CSS", "Express", "Node.js", "Prisma", "PostgreSQL"],
-      url: "https://nowsworld-client.vercel.app",
+      url: "https://nowsworld.com",
+      fallbackUrl: "https://nowsworld-client.vercel.app",
     },
     {
       id: 1,
@@ -184,16 +212,7 @@ const ProjectsSection: React.FC = () => {
                     ))}
                   </div>
 
-                  <a
-                    href={project.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-sm text-white/70 hover:text-white group-hover:text-white/90 transition-colors relative mt-auto"
-                  >
-                    <span>{project.url}</span>
-                    <ArrowRight className="w-3 h-3 group-hover:translate-x-1 transition-transform" />
-                    <span className="absolute bottom-0 left-0 w-0 h-[1px] bg-white/30 group-hover:w-full transition-all duration-300"></span>
-                  </a>
+                  <ProjectLink url={project.url} fallbackUrl={project.fallbackUrl} />
                 </div>
               </GlowCard>
             </motion.div>
