@@ -42,6 +42,7 @@ const TechMarquee: React.FC = () => {
     { name: "Docker", icon: <Container className={iconClass} /> },
     { name: "Nginx", icon: <ServerCrash className={iconClass} /> },
     { name: "DigitalOcean", icon: <Cloud className={iconClass} /> },
+    { name: "Hostinger", icon: <Cloud className={iconClass} /> },
     { name: "VS Code", icon: <Terminal className={iconClass} /> },
     { name: "Vim", icon: <Terminal className={iconClass} /> },
     { name: "UML", icon: <Network className={iconClass} /> },
